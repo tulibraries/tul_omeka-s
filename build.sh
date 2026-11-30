@@ -23,6 +23,11 @@ fi
 
 cd ./omeka-s
 echo "APPLY OMEKA SECURITY PATCHES"
+# TEMPORARY SECURITY WORKAROUND: Omeka 4.2.1 locks Mirador to 4.0.0, which
+# permits the vulnerable i18next versions below 26.3.4. Mirador 4.2.6 supports
+# the patched i18next release. Remove this override once Omeka ships an update
+# with a patched Mirador dependency and package-lock.json.
+npm install mirador@4.2.6 --save-exact --package-lock-only --ignore-scripts --no-audit
 npm audit fix --omit dev --audit-level=moderate
 echo "INSTALL OMEKA PHP DEPENDENCIES"
 php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
