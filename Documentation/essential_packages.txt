@@ -1,2 +1,3 @@
 dompurify
 deepmerge
+symfony/filesystem
