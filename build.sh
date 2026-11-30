@@ -49,6 +49,11 @@ cd -
 
 rm -rf /var/www/html/
 mv ./omeka-s/ /var/www/html/
+# The Composer lockfile includes development-only packages that are excluded
+# above, including symfony/filesystem. Do not ship that unused dependency
+# metadata in the runtime image. Remove this once Omeka ships a lockfile with
+# a patched Symfony dependency.
+rm -f /var/www/html/composer.lock
 
 cp -f -p files/omeka/application/src/Form/LoginForm.php /var/www/html/application/src/Form/
 cp -f -p files/omeka/application/config/application.config.php /var/www/html/application/config/
