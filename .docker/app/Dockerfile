@@ -52,12 +52,12 @@ RUN apk upgrade --no-cache \
       build-base=0.5-r4 \
       curl=8.23.0-r0 \
       dpkg=1.23.7-r0 \
-      git=2.54.0-r0 \
+      git=2.54.1-r0 \
       imagemagick-dev=7.1.2.35-r0 \
       jq=1.8.2-r0 \
       libxslt-dev=1.1.43-r4 \
-      mariadb-dev=11.8.9-r0 \
-      nodejs=24.22.1-r0 \
+      mariadb-dev=11.8.10-r0 \
+      nodejs=24.22.3-r0 \
       npm=11.12.1-r0 \
       wget=1.25.0-r3
 
